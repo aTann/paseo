@@ -1159,7 +1159,14 @@ export const en = {
     creating: "Creating…",
     name: "Label name",
     updateHostUse: "Update this host to use labels.",
-    errors: { update: "Unable to update label", load: "Unable to load labels" },
+    markUnread: "Mark as unread",
+    errors: {
+      update: "Unable to update label",
+      load: "Unable to load labels",
+      markUnread: "Couldn't mark the label unread",
+      markUnreadNone: "No read workspace with this label can be marked unread",
+      markUnreadPartial: "Marked {{succeeded}} unread. {{failed}} failed",
+    },
     colors: {
       violet: "Violet",
       sky: "Sky",

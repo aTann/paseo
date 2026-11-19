@@ -1156,7 +1156,15 @@ export const ko: TranslationResources = {
     creating: "만드는 중…",
     name: "레이블 이름",
     updateHostUse: "레이블을 사용하려면 호스트를 업데이트하세요.",
-    errors: { update: "레이블을 업데이트할 수 없습니다", load: "레이블을 불러올 수 없습니다" },
+    markUnread: "읽지 않음으로 표시",
+    errors: {
+      update: "레이블을 업데이트할 수 없습니다",
+      load: "레이블을 불러올 수 없습니다",
+      markUnread: "레이블을 읽지 않음으로 표시할 수 없습니다",
+      markUnreadNone: "이 레이블의 읽은 작업 공간을 읽지 않음으로 표시할 수 없습니다",
+      markUnreadPartial:
+        "{{succeeded}}개를 읽지 않음으로 표시했습니다. {{failed}}개는 실패했습니다",
+    },
     colors: {
       violet: "보라",
       sky: "하늘",

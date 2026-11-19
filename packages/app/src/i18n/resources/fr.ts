@@ -1175,9 +1175,13 @@ export const fr: TranslationResources = {
     creating: "Création…",
     name: "Nom de l’étiquette",
     updateHostUse: "Mettez à jour cet hôte pour utiliser les étiquettes.",
+    markUnread: "Marquer comme non lu",
     errors: {
       update: "Impossible de mettre à jour l’étiquette",
       load: "Impossible de charger les étiquettes",
+      markUnread: "Impossible de marquer l’étiquette comme non lue",
+      markUnreadNone: "Aucun espace de travail lu avec cette étiquette ne peut être marqué non lu",
+      markUnreadPartial: "{{succeeded}} marqués non lus. {{failed}} ont échoué",
     },
     colors: {
       violet: "Violet",

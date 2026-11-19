@@ -1172,9 +1172,13 @@ export const ptBR: TranslationResources = {
     creating: "Criando…",
     name: "Nome da etiqueta",
     updateHostUse: "Atualize este host para usar etiquetas.",
+    markUnread: "Marcar como não lida",
     errors: {
       update: "Não foi possível atualizar a etiqueta",
       load: "Não foi possível carregar as etiquetas",
+      markUnread: "Não foi possível marcar a etiqueta como não lida",
+      markUnreadNone: "Nenhum workspace lido com esta etiqueta pode ser marcado como não lido",
+      markUnreadPartial: "{{succeeded}} marcados como não lidos. {{failed}} falharam",
     },
     colors: {
       violet: "Violeta",

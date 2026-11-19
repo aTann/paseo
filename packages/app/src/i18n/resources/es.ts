@@ -1182,9 +1182,14 @@ export const es: TranslationResources = {
     creating: "Creando…",
     name: "Nombre de la etiqueta",
     updateHostUse: "Actualiza este host para usar etiquetas.",
+    markUnread: "Marcar como no leído",
     errors: {
       update: "No se pudo actualizar la etiqueta",
       load: "No se pudieron cargar las etiquetas",
+      markUnread: "No se pudo marcar la etiqueta como no leída",
+      markUnreadNone:
+        "Ningún espacio de trabajo leído con esta etiqueta se puede marcar como no leído",
+      markUnreadPartial: "Se marcaron {{succeeded}} como no leídos. {{failed}} fallaron",
     },
     colors: {
       violet: "Violeta",

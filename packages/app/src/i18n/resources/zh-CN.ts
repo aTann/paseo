@@ -1141,7 +1141,14 @@ export const zhCN: TranslationResources = {
     creating: "创建中…",
     name: "标签名称",
     updateHostUse: "请更新此主机以使用标签。",
-    errors: { update: "无法更新标签", load: "无法加载标签" },
+    markUnread: "标记为未读",
+    errors: {
+      update: "无法更新标签",
+      load: "无法加载标签",
+      markUnread: "无法把这个标签标记为未读",
+      markUnreadNone: "没有可以标记为未读的工作区",
+      markUnreadPartial: "已将 {{succeeded}} 个标为未读，{{failed}} 个失败",
+    },
     colors: {
       violet: "紫色",
       sky: "天蓝色",

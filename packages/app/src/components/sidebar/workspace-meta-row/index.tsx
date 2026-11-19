@@ -11,6 +11,7 @@ import {
 import type { HostBadgeModel } from "@/hosts/appearance";
 import { HostBadge, HOST_BADGE_ICON_SIZE } from "@/hosts/host-badge";
 import { WorkspaceLabelChip, WORKSPACE_LABEL_CHIP_INSET } from "@/workspace-labels/chip";
+import { WorkspaceLabelUnreadMenu } from "@/workspace-labels/unread-menu";
 import type { PrHint } from "@/git/pr-hint";
 import { getForgePresentation, normalizeForge } from "@/git/forge";
 import { openExternalUrl } from "@/utils/open-external-url";
@@ -197,7 +198,9 @@ function LabelsItem({
   return (
     <View style={[styles.labels, leading && styles.labelsLeading]}>
       {labels.map((label) => (
-        <WorkspaceLabelChip key={workspaceLabelKey(label.name)} label={label} />
+        <WorkspaceLabelUnreadMenu key={workspaceLabelKey(label.name)} labelName={label.name}>
+          <WorkspaceLabelChip label={label} />
+        </WorkspaceLabelUnreadMenu>
       ))}
     </View>
   );

@@ -1162,7 +1162,14 @@ export const ja: TranslationResources = {
     creating: "作成中…",
     name: "ラベル名",
     updateHostUse: "ラベルを使用するにはホストを更新してください。",
-    errors: { update: "ラベルを更新できません", load: "ラベルを読み込めません" },
+    markUnread: "未読にする",
+    errors: {
+      update: "ラベルを更新できません",
+      load: "ラベルを読み込めません",
+      markUnread: "ラベルを未読にできませんでした",
+      markUnreadNone: "このラベルの既読ワークスペースは未読にできません",
+      markUnreadPartial: "{{succeeded}} 件を未読にしました。{{failed}} 件は失敗しました",
+    },
     colors: {
       violet: "紫",
       sky: "空色",

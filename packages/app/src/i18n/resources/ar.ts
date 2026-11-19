@@ -1149,7 +1149,14 @@ export const ar: TranslationResources = {
     creating: "جارٍ الإنشاء…",
     name: "اسم التسمية",
     updateHostUse: "حدّث هذا المضيف لاستخدام التسميات.",
-    errors: { update: "تعذّر تحديث التسمية", load: "تعذّر تحميل التسميات" },
+    markUnread: "وضع علامة كغير مقروء",
+    errors: {
+      update: "تعذّر تحديث التسمية",
+      load: "تعذّر تحميل التسميات",
+      markUnread: "تعذّر وضع علامة غير مقروء على التسمية",
+      markUnreadNone: "لا توجد مساحة عمل مقروءة بهذه التسمية يمكن وضع علامة غير مقروء عليها",
+      markUnreadPartial: "وُضع {{succeeded}} كغير مقروء. فشل {{failed}}",
+    },
     colors: {
       violet: "بنفسجي",
       sky: "سماوي",
