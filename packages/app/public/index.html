@@ -73,6 +73,11 @@
         -webkit-app-region: no-drag !important;
       }
 
+      /* Controls mounted outside the titlebar rail. Content viewports reset this below. */
+      [data-window-no-drag] {
+        -webkit-app-region: no-drag !important;
+      }
+
       /* Electron does not clip app-region rectangles to scroll viewports.
          Content-only viewports emit no window regions, including from their
          controls. Visible controls here use normal DOM hit testing.
