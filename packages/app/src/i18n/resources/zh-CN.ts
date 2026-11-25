@@ -116,6 +116,8 @@ export const zhCN: TranslationResources = {
       groupByProject: "按项目分组",
       groupByStatus: "按状态分组",
       copyBrowserHostName: "复制浏览器宿主名称",
+      profileGroupLabel: "配置文件",
+      profileSearchKeywords: "配置文件 应用配置文件 代理配置文件 预设",
       modelGroupLabel: "模型",
       modelSearchKeywords: "切换模型 更改模型 设置模型 选择模型",
       thinkingGroupLabel: "思考",
@@ -345,6 +347,7 @@ export const zhCN: TranslationResources = {
       viewDiagram: "查看图表",
     },
     actions: {
+      copyQuote: "复制引用",
       copyCode: "复制代码",
       copyTurn: "复制回合",
       copyMessage: "复制消息",
@@ -1795,6 +1798,7 @@ export const zhCN: TranslationResources = {
     defaultModel: "默认",
     profiles: "配置文件",
     providers: "提供方",
+    models: "模型",
     model: "模型",
     editProfiles: "编辑",
     editProfilesLabel: "编辑智能体配置文件",
@@ -2783,6 +2787,23 @@ export const zhCN: TranslationResources = {
         name: {
           label: "名称",
         },
+        icon: {
+          label: "图标",
+          accessibilityLabel: "图标，{{value}}",
+          auto: "自动",
+          autoDetected: "自动 ({{icon}})",
+          options: {
+            server: "服务器",
+            laptop: "笔记本电脑",
+            desktop: "台式机",
+            mini: "迷你主机",
+            workstation: "工作站",
+            cloud: "云端",
+            container: "容器",
+            board: "单板机",
+            terminal: "终端",
+          },
+        },
         color: {
           label: "颜色",
           accessibilityLabel: "颜色，{{value}}",
@@ -2818,6 +2839,14 @@ export const zhCN: TranslationResources = {
         relay: "Relay",
         local: "本地",
         remoteSsh: "远程 SSH",
+      },
+      connectionKinds: {
+        local: "本地",
+        relay: "中继",
+        tailscale: "Tailscale",
+        ssh: "SSH",
+        direct: "直连",
+        routed: "经由",
       },
       connections: {
         title: "连接",

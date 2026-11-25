@@ -117,6 +117,8 @@ export const ja: TranslationResources = {
       groupByProject: "プロジェクトでグループ化",
       groupByStatus: "ステータスでグループ化",
       copyBrowserHostName: "ブラウザホスト名をコピー",
+      profileGroupLabel: "プロファイル",
+      profileSearchKeywords: "プロファイル プロファイルを適用 エージェントプロファイル プリセット",
       modelGroupLabel: "モデル",
       modelSearchKeywords: "モデルを切り替え モデルを変更 モデルを設定 モデルを選択",
       thinkingGroupLabel: "思考",
@@ -350,6 +352,7 @@ export const ja: TranslationResources = {
       viewDiagram: "図を表示",
     },
     actions: {
+      copyQuote: "引用をコピー",
       copyCode: "コードをコピー",
       copyTurn: "ターンをコピー",
       copyMessage: "メッセージをコピー",
@@ -1833,6 +1836,7 @@ export const ja: TranslationResources = {
     defaultModel: "デフォルト",
     profiles: "プロファイル",
     providers: "プロバイダー",
+    models: "モデル",
     model: "モデル",
     editProfiles: "編集",
     editProfilesLabel: "エージェントプロファイルを編集",
@@ -2841,6 +2845,23 @@ export const ja: TranslationResources = {
         name: {
           label: "名前",
         },
+        icon: {
+          label: "アイコン",
+          accessibilityLabel: "アイコン、{{value}}",
+          auto: "自動",
+          autoDetected: "自動 ({{icon}})",
+          options: {
+            server: "サーバー",
+            laptop: "ノート PC",
+            desktop: "デスクトップ",
+            mini: "ミニ PC",
+            workstation: "ワークステーション",
+            cloud: "クラウド",
+            container: "コンテナ",
+            board: "シングルボード PC",
+            terminal: "ターミナル",
+          },
+        },
         color: {
           label: "色",
           accessibilityLabel: "色、{{value}}",
@@ -2876,6 +2897,14 @@ export const ja: TranslationResources = {
         relay: "リレー",
         local: "ローカル",
         remoteSsh: "リモート SSH",
+      },
+      connectionKinds: {
+        local: "ローカル",
+        relay: "リレー",
+        tailscale: "Tailscale",
+        ssh: "SSH",
+        direct: "ダイレクト",
+        routed: "経由",
       },
       connections: {
         title: "接続",

@@ -117,6 +117,8 @@ export const ru: TranslationResources = {
       groupByProject: "Группировать по проекту",
       groupByStatus: "Группировать по статусу",
       copyBrowserHostName: "Скопировать имя хоста браузера",
+      profileGroupLabel: "Профиль",
+      profileSearchKeywords: "профиль применить профиль профиль агента пресет",
       modelGroupLabel: "Модель",
       modelSearchKeywords: "Сменить, изменить, выбрать или установить модель",
       thinkingGroupLabel: "Мышление",
@@ -349,6 +351,7 @@ export const ru: TranslationResources = {
       viewDiagram: "Показать диаграмму",
     },
     actions: {
+      copyQuote: "Копировать цитату",
       copyCode: "Скопировать код",
       copyTurn: "Скопировать ответ",
       copyMessage: "Копировать сообщение",
@@ -1847,6 +1850,7 @@ export const ru: TranslationResources = {
     defaultModel: "По умолчанию",
     profiles: "Профили",
     providers: "Провайдеры",
+    models: "Модели",
     model: "Модель",
     editProfiles: "Изменить",
     editProfilesLabel: "Изменить профили агентов",
@@ -2863,6 +2867,23 @@ export const ru: TranslationResources = {
         name: {
           label: "Имя",
         },
+        icon: {
+          label: "Значок",
+          accessibilityLabel: "Значок, {{value}}",
+          auto: "Авто",
+          autoDetected: "Авто ({{icon}})",
+          options: {
+            server: "Сервер",
+            laptop: "Ноутбук",
+            desktop: "Компьютер",
+            mini: "Мини-ПК",
+            workstation: "Рабочая станция",
+            cloud: "Облако",
+            container: "Контейнер",
+            board: "Одноплатный ПК",
+            terminal: "Терминал",
+          },
+        },
         color: {
           label: "Цвет",
           accessibilityLabel: "Цвет, {{value}}",
@@ -2898,6 +2919,14 @@ export const ru: TranslationResources = {
         relay: "Ретранслятор",
         local: "Локальный",
         remoteSsh: "Удалённый SSH",
+      },
+      connectionKinds: {
+        local: "Локальный",
+        relay: "Ретранслятор",
+        tailscale: "Tailscale",
+        ssh: "SSH",
+        direct: "Прямой",
+        routed: "Через",
       },
       connections: {
         title: "Подключения",

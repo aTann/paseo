@@ -116,6 +116,8 @@ export const ko: TranslationResources = {
       groupByProject: "프로젝트별 그룹화",
       groupByStatus: "상태별 그룹화",
       copyBrowserHostName: "브라우저 호스트 이름 복사",
+      profileGroupLabel: "프로필",
+      profileSearchKeywords: "프로필 프로필 적용 에이전트 프로필 프리셋",
       modelGroupLabel: "모델",
       modelSearchKeywords: "모델 전환 모델 변경 모델 설정 모델 선택",
       thinkingGroupLabel: "추론",
@@ -346,6 +348,7 @@ export const ko: TranslationResources = {
       viewDiagram: "다이어그램 보기",
     },
     actions: {
+      copyQuote: "인용문 복사",
       copyCode: "코드 복사",
       copyTurn: "턴 복사",
       copyMessage: "메시지 복사",
@@ -1825,6 +1828,7 @@ export const ko: TranslationResources = {
     defaultModel: "기본값",
     profiles: "프로필",
     providers: "제공자",
+    models: "모델",
     model: "모델",
     editProfiles: "편집",
     editProfilesLabel: "에이전트 프로필 편집",
@@ -2828,6 +2832,23 @@ export const ko: TranslationResources = {
         name: {
           label: "이름",
         },
+        icon: {
+          label: "아이콘",
+          accessibilityLabel: "아이콘, {{value}}",
+          auto: "자동",
+          autoDetected: "자동 ({{icon}})",
+          options: {
+            server: "서버",
+            laptop: "노트북",
+            desktop: "데스크톱",
+            mini: "미니",
+            workstation: "워크스테이션",
+            cloud: "클라우드",
+            container: "컨테이너",
+            board: "싱글보드 PC",
+            terminal: "터미널",
+          },
+        },
         color: {
           label: "색상",
           accessibilityLabel: "색상, {{value}}",
@@ -2863,6 +2884,14 @@ export const ko: TranslationResources = {
         relay: "릴레이",
         local: "로컬",
         remoteSsh: "원격 SSH",
+      },
+      connectionKinds: {
+        local: "로컬",
+        relay: "릴레이",
+        tailscale: "Tailscale",
+        ssh: "SSH",
+        direct: "직접 연결",
+        routed: "경유",
       },
       connections: {
         title: "연결",
