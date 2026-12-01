@@ -2205,7 +2205,7 @@ export class ACPAgentClient implements AgentClient {
 
 export class ACPAgentSession implements AgentSession, ACPClient {
   readonly provider: string;
-  readonly capabilities: AgentCapabilityFlags;
+  private readonly baseCapabilities: AgentCapabilityFlags;
 
   private readonly logger: Logger;
   private readonly runtimeSettings?: ProviderRuntimeSettings;
@@ -2318,7 +2318,7 @@ export class ACPAgentSession implements AgentSession, ACPClient {
     this.interruptGraceMs = options.interruptGraceMs ?? ACP_INTERRUPT_GRACE_MS;
     this.interruptKillGraceMs = options.interruptKillGraceMs ?? ACP_INTERRUPT_KILL_GRACE_MS;
     this.terminateProcess = options.terminateProcess ?? terminateWithTreeKill;
-    this.capabilities = options.capabilities;
+    this.baseCapabilities = { ...options.capabilities };
     this.logger = options.logger.child({ module: "agent", provider: options.provider });
     this.runtimeSettings = options.runtimeSettings;
     this.defaultCommand = options.defaultCommand;
@@ -2365,6 +2365,15 @@ export class ACPAgentSession implements AgentSession, ACPClient {
     this.extensionNotificationParser = options.extensionNotificationParser;
     this.forwardChildSessionUpdates = options.forwardChildSessionUpdates ?? false;
     this.conversationRewinder = options.conversationRewinder;
+  }
+
+  get capabilities(): AgentCapabilityFlags {
+    return {
+      ...this.baseCapabilities,
+      supportsHttpMcpServers:
+        this.baseCapabilities.supportsMcpServers &&
+        this.agentCapabilities?.mcpCapabilities?.http !== false,
+    };
   }
 
   get id(): string | null {
@@ -4094,7 +4103,14 @@ export class ACPAgentSession implements AgentSession, ACPClient {
   }
 
   private acpMcpServers(): McpServer[] {
-    return this.capabilities.supportsMcpServers ? normalizeMcpServers(this.config.mcpServers) : [];
+    if (!this.baseCapabilities.supportsMcpServers) {
+      return [];
+    }
+    const servers = normalizeMcpServers(this.config.mcpServers);
+    if (this.agentCapabilities?.mcpCapabilities?.http === false) {
+      return servers.filter((server) => !("type" in server && server.type === "http"));
+    }
+    return servers;
   }
 
   private applySessionState(response: SessionStateResponse): void {
