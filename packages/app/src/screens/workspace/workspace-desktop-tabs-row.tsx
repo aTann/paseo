@@ -104,6 +104,7 @@ import {
 import { useSessionStore } from "@/stores/session-store";
 import { useFileTabFileManagerReveal } from "@/workspace/open-in-file-manager/use-file-tab-file-manager-reveal";
 import type { FileTabFileManagerReveal } from "@/workspace/open-in-file-manager/launch";
+import { usePostRestoreRevealHold } from "@/screens/workspace/post-restore-reveal-holds";
 
 const DROPDOWN_WIDTH = 220;
 const DEFAULT_INLINE_ADD_BUTTON_RESERVED_WIDTH = 36;
@@ -776,6 +777,13 @@ function useMiddleClickClose(onClose: () => void) {
     const node = ref.current as unknown as HTMLElement | null;
     if (!node) return;
 
+    function handleMouseUp(event: MouseEvent) {
+      // Chromium can paste the Linux primary selection after auxclick moves focus.
+      if (event.button === 1) {
+        event.preventDefault();
+      }
+    }
+
     function handleAuxClick(event: MouseEvent) {
       if (event.button === 1) {
         event.preventDefault();
@@ -783,8 +791,12 @@ function useMiddleClickClose(onClose: () => void) {
       }
     }
 
+    node.addEventListener("mouseup", handleMouseUp);
     node.addEventListener("auxclick", handleAuxClick);
-    return () => node.removeEventListener("auxclick", handleAuxClick);
+    return () => {
+      node.removeEventListener("mouseup", handleMouseUp);
+      node.removeEventListener("auxclick", handleAuxClick);
+    };
   }, [onClose]);
 
   return ref;
@@ -1177,6 +1189,7 @@ export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
       }),
     [presentations, props.tabs],
   );
+  usePostRestoreRevealHold(resolvedTabs.length < props.tabs.length);
 
   return (
     <>
@@ -1192,6 +1205,41 @@ export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
       ))}
     </>
   );
+}
+
+function workspaceTabKeyAt(
+  tabs: readonly ResolvedWorkspaceDesktopTabRowItem[],
+  index: number,
+): string | null {
+  const tab = tabs[index];
+  if (!tab) return null;
+  return tab.tab.key;
+}
+
+function resolveTabStripScrollOffset(input: {
+  requiresHorizontalScroll: boolean;
+  index: number;
+  tabWidths: number[];
+  viewportWidth: number;
+  currentOffset: number;
+}): number | null {
+  if (!input.requiresHorizontalScroll) return null;
+  if (input.index < 0 || input.index >= input.tabWidths.length) return null;
+  if (input.viewportWidth <= 0) return null;
+  const nextOffset = computeWorkspaceTabScrollOffset({
+    tabRange: computeWorkspaceTabRange({
+      index: input.index,
+      tabWidths: input.tabWidths,
+      tabGap: TAB_CHIP_GAP,
+      rowPaddingHorizontal: TAB_ROW_PADDING_HORIZONTAL,
+      slotStartInset: TAB_CHIP_GAP / 2,
+    }),
+    viewportWidth: input.viewportWidth,
+    currentOffset: input.currentOffset,
+    edgePadding: TAB_SCROLL_SHADE_WIDTH,
+  });
+  if (Math.abs(nextOffset - input.currentOffset) <= 1) return null;
+  return nextOffset;
 }
 
 function ResolvedWorkspaceDesktopTabsRow({
@@ -1367,6 +1415,7 @@ function ResolvedWorkspaceDesktopTabsRow({
   useLayoutEffect(() => {
     publishMeasuredTrack();
   }, [publishMeasuredTrack]);
+  usePostRestoreRevealHold(tabs.length > 0 && trackSnapshot?.signature !== tabLabelSignature);
 
   const handleTabLabelLayout = useCallback(
     (key: string, label: string, event: LayoutChangeEvent) => {
@@ -1416,30 +1465,14 @@ function ResolvedWorkspaceDesktopTabsRow({
 
   const scrollTabIntoView = useCallback(
     (index: number) => {
-      if (!layout.requiresHorizontalScrollFallback) {
-        return;
-      }
-      const tabWidths = layout.items.map((item) => item.width);
-      if (index < 0 || index >= tabWidths.length) {
-        return;
-      }
-      const viewportWidth = tabScrollViewportWidth.value;
-      if (viewportWidth <= 0) {
-        return;
-      }
-      const nextOffset = computeWorkspaceTabScrollOffset({
-        tabRange: computeWorkspaceTabRange({
-          index,
-          tabWidths,
-          tabGap: TAB_CHIP_GAP,
-          rowPaddingHorizontal: TAB_ROW_PADDING_HORIZONTAL,
-          slotStartInset: TAB_CHIP_GAP / 2,
-        }),
-        viewportWidth,
+      const nextOffset = resolveTabStripScrollOffset({
+        requiresHorizontalScroll: layout.requiresHorizontalScrollFallback,
+        index,
+        tabWidths: layout.items.map((item) => item.width),
+        viewportWidth: tabScrollViewportWidth.value,
         currentOffset: tabScrollOffset.value,
-        edgePadding: TAB_SCROLL_SHADE_WIDTH,
       });
-      if (Math.abs(nextOffset - tabScrollOffset.value) <= 1) {
+      if (nextOffset === null) {
         return;
       }
       tabScrollRef.current?.scrollTo({ x: nextOffset, animated: true });
@@ -1453,7 +1486,7 @@ function ResolvedWorkspaceDesktopTabsRow({
   );
 
   const activeTabIndex = displayedTabs.findIndex((tab) => tab.isActive);
-  const activeTabKey = displayedTabs[activeTabIndex]?.tab.key ?? null;
+  const activeTabKey = workspaceTabKeyAt(displayedTabs, activeTabIndex);
   useLayoutEffect(() => {
     scrollTabIntoView(activeTabIndex);
   }, [activeTabIndex, activeTabKey, scrollTabIntoView]);
