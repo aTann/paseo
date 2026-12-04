@@ -89,6 +89,11 @@ export function usePaneFocus(): PaneFocusContextValue {
   return value;
 }
 
+/** The focus of the pane around this component, or null on a screen with no panes. */
+export function useEnclosingPaneFocus(): PaneFocusContextValue | null {
+  return useContext(PaneFocusContext);
+}
+
 export function useOptionalPaneFocus(): PaneFocusContextValue | null {
   return useContext(PaneFocusContext);
 }

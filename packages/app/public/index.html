@@ -51,40 +51,59 @@
       }
     </style>
     <style>
-      /* Electron does not clip -webkit-app-region to overflow. App-wide no-drag on
-         buttons lets scrolled content punch holes in the titlebar. Scope holes to
-         window chrome, whose drag overlay those controls sit on. */
-      [data-window-chrome] button,
-      [data-window-chrome] a,
-      [data-window-chrome] input,
-      [data-window-chrome] textarea,
-      [data-window-chrome] select,
-      [data-window-chrome] [role="button"],
-      [data-window-chrome] [role="link"],
-      [data-window-chrome] [role="textbox"],
-      [data-window-chrome] [role="combobox"],
-      [data-window-chrome] [role="tab"],
-      [data-window-chrome] [role="switch"],
-      [data-window-chrome] [role="checkbox"],
-      [data-window-chrome] [role="slider"],
-      [data-window-chrome] [role="menuitem"],
-      [data-window-chrome] [tabindex],
-      [data-window-chrome] [contenteditable="true"] {
+      /* Only interactive controls that can overlap a window drag surface
+         emit -webkit-app-region: no-drag. Controls in ordinary window content
+         rely on normal DOM hit testing so scrolled viewports and parked
+         browser webviews never emit unclipped no-drag boxes over the titlebar. */
+      :is(
+          [data-window-drag-region] ~ *,
+          [style*="-webkit-app-region: drag"],
+          [style*="-webkit-app-region:drag"],
+          #overlay-root,
+          [data-window-overlay-host],
+          [role="dialog"],
+          [aria-modal="true"]
+        )
+        :is(
+          button,
+          a,
+          input,
+          textarea,
+          select,
+          [role="button"],
+          [role="link"],
+          [role="textbox"],
+          [role="combobox"],
+          [role="tab"],
+          [role="switch"],
+          [role="checkbox"],
+          [role="slider"],
+          [role="menuitem"],
+          [tabindex],
+          [contenteditable="true"]
+        ),
+      [data-window-drag-region]
+        ~ :is(
+          button,
+          a,
+          input,
+          textarea,
+          select,
+          [role="button"],
+          [role="link"],
+          [role="textbox"],
+          [role="combobox"],
+          [role="tab"],
+          [role="switch"],
+          [role="checkbox"],
+          [role="slider"],
+          [role="menuitem"],
+          [tabindex],
+          [contenteditable="true"]
+        ),
+      [data-window-no-drag],
+      [data-window-no-drag] * {
         -webkit-app-region: no-drag !important;
-      }
-
-      /* Controls mounted outside the titlebar rail. Content viewports reset this below. */
-      [data-window-no-drag] {
-        -webkit-app-region: no-drag !important;
-      }
-
-      /* Electron does not clip app-region rectangles to scroll viewports.
-         Content-only viewports emit no window regions, including from their
-         controls. Visible controls here use normal DOM hit testing.
-         Use initial: Blink parses the explicit value none as no-drag. */
-      [data-window-content],
-      [data-window-content] * {
-        -webkit-app-region: initial !important;
       }
 
       /* Suppress the browser's default focus outline — it appears on mouse

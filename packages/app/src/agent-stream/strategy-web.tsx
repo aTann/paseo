@@ -1813,7 +1813,7 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
     !liveAuxiliary;
 
   return (
-    <div style={viewportStyle} data-window-content>
+    <div style={viewportStyle}>
       <div
         ref={handleScrollContainerRef}
         // Clicks focus the feed so viewport keys scroll it. -1 keeps that off the Tab order.

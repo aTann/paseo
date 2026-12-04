@@ -39,10 +39,7 @@ import {
   resolveChildWindowChromeCorners,
   type WindowChromeCorners,
 } from "@/utils/desktop-window";
-import {
-  TitlebarDragRegion,
-  WINDOW_CHROME_DATASET,
-} from "@/components/desktop/titlebar-drag-region";
+import { TitlebarDragRegion } from "@/components/desktop/titlebar-drag-region";
 import { type TabDropPreview } from "@/components/split-container-tab-drop-preview";
 import { SplitDropZone, type SplitDropZoneHover } from "@/components/split-drop-zone";
 import { deriveWorkspacePaneState } from "@/screens/workspace/workspace-pane-state";
@@ -255,13 +252,7 @@ export function SplitContainer({
   const renderRoot = useMemo(() => wrapRootPaneForStableMount(splitRoot.root), [splitRoot.root]);
   const panesShareWorkspaceHeader = hasMultipleVisiblePanes(splitRoot.root);
   const sharedCompactHeader = useMemo(
-    () =>
-      panesShareWorkspaceHeader ? (
-        <WindowChromeSafeArea placement="inline" dataSet={WINDOW_CHROME_DATASET}>
-          <TitlebarDragRegion />
-          {renderCompactHeader(null)}
-        </WindowChromeSafeArea>
-      ) : null,
+    () => (panesShareWorkspaceHeader ? renderCompactHeader(null) : null),
     [panesShareWorkspaceHeader, renderCompactHeader],
   );
   return (
@@ -803,16 +794,13 @@ const SplitPaneView = memo(function SplitPaneView({
   });
   const compactHeader = useMemo(
     () =>
-      ownsWorkspaceHeader ? (
-        <WindowChromeSafeArea placement="inline" dataSet={WINDOW_CHROME_DATASET}>
-          <TitlebarDragRegion />
-          {renderCompactHeader({
+      ownsWorkspaceHeader
+        ? renderCompactHeader({
             tabs: paneTabs,
             activeTabKey: activeTabDescriptor?.key ?? "",
             actions: compactHeaderActions,
-          })}
-        </WindowChromeSafeArea>
-      ) : null,
+          })
+        : null,
     [
       ownsWorkspaceHeader,
       renderCompactHeader,
@@ -832,11 +820,7 @@ const SplitPaneView = memo(function SplitPaneView({
         <AdaptiveWorkspaceChrome compactHeader={compactHeader}>
           {ownsWorkspaceHeader ? renderMainHeader?.() : null}
           <WindowChromeRegion corners={focusModeEnabled ? "both" : "none"}>
-            <WindowChromeSafeArea
-              placement="inline"
-              style={styles.paneTabs}
-              dataSet={WINDOW_CHROME_DATASET}
-            >
+            <WindowChromeSafeArea placement="inline" style={styles.paneTabs}>
               <TitlebarDragRegion />
               <WorkspaceDesktopTabsRow
                 paneId={pane.id}
