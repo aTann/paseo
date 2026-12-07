@@ -1,4 +1,4 @@
-import type { KeyboardShortcutInput } from "../../keyboard-shortcuts";
+import type { KeyboardShortcutInput } from "../key-event";
 
 // Desktop `installFrameCloseShortcutRedirect` sends this when the window-close
 // shortcut lands in a child frame. The preload names the channel without its

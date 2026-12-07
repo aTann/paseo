@@ -15,23 +15,21 @@ import React, {
 import { Pressable, Text, View, type LayoutChangeEvent } from "react-native";
 import { useFilePanelOpenWithMenu } from "@/file-panels";
 import { useFileTabMenu } from "@/screens/workspace/use-file-tab-menu";
-import {
-  CopyX,
-  ArrowLeftToLine,
-  ArrowRightToLine,
-  ChevronDown,
-  Copy,
-  FolderOpen,
-  Pencil,
-  RotateCw,
-  Columns2,
-  Rows2,
-  Ellipsis,
-  Maximize,
-  Minimize,
-  Plus,
-  X,
-} from "lucide-react-native";
+import CopyX from "lucide-react-native/icons/copy-x";
+import ArrowLeftToLine from "lucide-react-native/icons/arrow-left-to-line";
+import ArrowRightToLine from "lucide-react-native/icons/arrow-right-to-line";
+import ChevronDown from "lucide-react-native/icons/chevron-down";
+import Copy from "lucide-react-native/icons/copy";
+import FolderOpen from "lucide-react-native/icons/folder-open";
+import Pencil from "lucide-react-native/icons/pencil";
+import RotateCw from "lucide-react-native/icons/rotate-cw";
+import Columns2 from "lucide-react-native/icons/columns-2";
+import Rows2 from "lucide-react-native/icons/rows-2";
+import Ellipsis from "lucide-react-native/icons/ellipsis";
+import Maximize from "lucide-react-native/icons/maximize";
+import Minimize from "lucide-react-native/icons/minimize";
+import Plus from "lucide-react-native/icons/plus";
+import X from "lucide-react-native/icons/x";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import Animated from "react-native-reanimated";
 import { useTranslation } from "react-i18next";
@@ -41,6 +39,7 @@ import type {
   DraggableRenderItemInfo,
 } from "@/components/draggable-list.types";
 import { isNative, isWeb } from "@/constants/platform";
+import { useRevealsWithoutHover } from "@/hooks/hover-reveal";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -50,7 +49,8 @@ import {
 } from "@/components/ui/context-menu";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
+import { useShortcutKeys } from "@/keyboard";
+import { useActionHandler, useActionScope } from "@/actions";
 import { WORKSPACE_SECONDARY_HEADER_HEIGHT, useIsCompactFormFactor } from "@/constants/layout";
 import { CONTROL_HEIGHTS } from "@/components/ui/control-geometry";
 import type { ShortcutKey } from "@/utils/format-shortcut";
@@ -61,6 +61,7 @@ import {
   computeWorkspaceTabScrollOffset,
   retainWorkspaceTabMeasuredWidth,
 } from "@/screens/workspace/workspace-tab-layout";
+import { useWorkspaceTabsScroll } from "@/screens/workspace/workspace-tabs-scroll";
 import {
   WorkspaceTabPresentationResolver,
   WorkspaceTabIcon,
@@ -84,11 +85,8 @@ import {
 import type { Theme } from "@/styles/theme";
 import { RenderProfile } from "@/utils/render-profiler";
 import { TrailingActionScrim } from "@/components/ui/trailing-action-scrim";
-import { useKeyboardActionHandler } from "@/hooks/use-keyboard-action-handler";
 import { useCompactTimeAgo } from "@/hooks/use-time-ago";
 import { formatCompactTimeAgoAsProse } from "@/utils/time";
-import { buildWorkspaceKeyboardHandlerId } from "@/keyboard/handler-id";
-import type { KeyboardActionDefinition } from "@/keyboard/keyboard-action-dispatcher";
 import { WorkspaceNewTabMenuContent } from "@/screens/workspace/workspace-new-tab-menu";
 import {
   paneContentToolbarIconSize,
@@ -164,33 +162,6 @@ function updateMeasuredWidth(
 ) {
   const nextWidth = Math.round(event.nativeEvent.layout.width);
   setWidth((current) => retainWorkspaceTabMeasuredWidth(current, nextWidth));
-}
-
-function getHorizontalScrollElement(node: unknown): HTMLElement | null {
-  if (!isWeb) {
-    return null;
-  }
-  if (node instanceof HTMLElement) {
-    return node;
-  }
-  if (
-    node === null ||
-    typeof node !== "object" ||
-    !("getScrollableNode" in node) ||
-    typeof node.getScrollableNode !== "function"
-  ) {
-    return null;
-  }
-  const scrollable = node.getScrollableNode();
-  return scrollable instanceof HTMLElement ? scrollable : null;
-}
-
-function applyTabStripWheel(event: WheelEvent, scrollElement: HTMLElement) {
-  if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
-    return;
-  }
-  event.preventDefault();
-  scrollElement.scrollLeft += event.deltaY;
 }
 
 function normalizeAgentTooltipTitle(title: string): string {
@@ -409,8 +380,8 @@ function WorkspacePaneToolbarActions({
   onTogglePaneMaximized?: () => void;
 }) {
   const { t } = useTranslation();
-  const splitRightKeys = useShortcutKeys("workspace-pane-split-right");
-  const splitDownKeys = useShortcutKeys("workspace-pane-split-down");
+  const splitRightKeys = useShortcutKeys("paseo/workspace.pane.split.right");
+  const splitDownKeys = useShortcutKeys("paseo/workspace.pane.split.down");
   const splitActionsVisible = showSplitActions && Boolean(onSplitRight && onSplitDown);
   const splitRightLeading = useMemo(
     () => <ThemedColumns2 size={TAB_RAIL_GLYPH_SIZE} uniProps={extraMutedColorMapping} />,
@@ -516,7 +487,7 @@ function WorkspaceExitFocusModeButton({
   onLayout: (event: LayoutChangeEvent) => void;
 }) {
   const { t } = useTranslation();
-  const focusModeKeys = useShortcutKeys("toggle-focus");
+  const focusModeKeys = useShortcutKeys("paseo/workspace.focus.toggle");
   if (!visible) {
     return null;
   }
@@ -910,7 +881,7 @@ function TabChip({
   const middleClickRef = useMiddleClickClose(
     useCallback(() => void onCloseTab(tab.tabId), [onCloseTab, tab.tabId]),
   );
-  const isCompact = useIsCompactFormFactor();
+  const revealsWithoutHover = useRevealsWithoutHover();
   const [hovered, setHovered] = useState(false);
   // An active tab in a pane that does not have focus stays legible but quiet: it keeps the fill of
   // a hovered chip and the muted label, so only one chip in the window reads as the live one.
@@ -923,7 +894,7 @@ function TabChip({
     isActiveFocused,
     isFilled,
   });
-  const showCloseControl = showCloseButton && (isHovered || isNative || isCompact || isClosingTab);
+  const showCloseControl = showCloseButton && (isHovered || revealsWithoutHover || isClosingTab);
   const closeButtonDragBlockers = isWeb
     ? ({
         onPointerDown: (event: { stopPropagation?: () => void }) => {
@@ -979,6 +950,29 @@ function TabChip({
       void onCloseTab(tab.tabId);
     },
     [onCloseTab, tab.tabId],
+  );
+
+  // The rename dialog opens over the chip and closes without a pointer-leave, so
+  // the chip would keep its hover state and its close control after the dialog.
+  const clearTabHover = useCallback(() => {
+    setHovered(false);
+    setHoveredCloseTabKey((current) => (current === tab.key ? null : current));
+  }, [setHoveredCloseTabKey, tab.key]);
+
+  const tabMenuEntries = useMemo(
+    () =>
+      menuEntries.map((entry) =>
+        entry.kind === "item" && entry.key === "rename"
+          ? {
+              ...entry,
+              onSelect: () => {
+                clearTabHover();
+                entry.onSelect();
+              },
+            }
+          : entry,
+      ),
+    [clearTabHover, menuEntries],
   );
 
   const tabAccessibilityState = useMemo(() => ({ selected: isActive }), [isActive]);
@@ -1086,11 +1080,11 @@ function TabChip({
 
         <ContextMenuContent
           align="start"
-          width={DROPDOWN_WIDTH}
+          minWidth={DROPDOWN_WIDTH}
           pages={openWith.pages}
           testID={contextMenuTestId}
         >
-          {menuEntries.map((entry) => {
+          {tabMenuEntries.map((entry) => {
             if (entry.kind === "separator") return <ContextMenuSeparator key={entry.key} />;
             if (entry.kind === "file-actions") {
               return <Fragment key={entry.key}>{fileMenu}</Fragment>;
@@ -1106,45 +1100,20 @@ function TabChip({
   );
 }
 
+/**
+ * Opens the new-tab menu in the pane that owns the keys. The pane is a scope,
+ * so it goes ahead of the workspace's own handler, which opens it in whichever
+ * pane has focus.
+ */
 export function useWorkspaceNewTabKeyboardAction({
-  handlerName = "workspace-new-tab",
   ownsKeyboardShortcuts,
-  normalizedServerId,
-  normalizedWorkspaceId,
-  paneId,
   createNewTab,
 }: {
-  handlerName?: string;
   ownsKeyboardShortcuts: boolean;
-  normalizedServerId: string;
-  normalizedWorkspaceId: string;
-  paneId?: string;
   createNewTab: () => void;
 }) {
-  const handleNewTabKeyboardAction = useCallback(
-    (action: KeyboardActionDefinition): boolean => {
-      if (!ownsKeyboardShortcuts) return false;
-      if (action.id === "workspace.tab.menu.open") {
-        createNewTab();
-        return true;
-      }
-      return false;
-    },
-    [createNewTab, ownsKeyboardShortcuts],
-  );
-
-  useKeyboardActionHandler({
-    handlerId: buildWorkspaceKeyboardHandlerId({
-      name: handlerName,
-      serverId: normalizedServerId,
-      workspaceId: normalizedWorkspaceId,
-      paneId,
-    }),
-    actions: ["workspace.tab.menu.open"],
-    enabled: ownsKeyboardShortcuts,
-    priority: 200,
-    handle: handleNewTabKeyboardAction,
-  });
+  const actionScope = useActionScope("paseo/workspace-pane", { active: ownsKeyboardShortcuts });
+  useActionHandler("paseo/workspace.tab.menu.open", createNewTab, { scope: actionScope });
 }
 
 export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
@@ -1205,15 +1174,6 @@ export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
       ))}
     </>
   );
-}
-
-function workspaceTabKeyAt(
-  tabs: readonly ResolvedWorkspaceDesktopTabRowItem[],
-  index: number,
-): string | null {
-  const tab = tabs[index];
-  if (!tab) return null;
-  return tab.tab.key;
 }
 
 function resolveTabStripScrollOffset(input: {
@@ -1282,10 +1242,9 @@ function ResolvedWorkspaceDesktopTabsRow({
     workspaceId: normalizedWorkspaceId,
   });
   const isCompact = useIsCompactFormFactor();
-  const newTabKeys = useShortcutKeys("workspace-tab-new");
+  const newTabKeys = useShortcutKeys("paseo/workspace.tab.menu.open");
   const [tabsContainerWidth, setTabsContainerWidth] = useState<number>(0);
   const [exitFocusModeWidth, setExitFocusModeWidth] = useState<number>(0);
-  const tabScrollRef = useRef<Animated.ScrollView>(null);
   const tabScrollBoundary = useHorizontalScrollBoundary();
   const tabScrollOffset = tabScrollBoundary.offset;
   const tabScrollViewportWidth = tabScrollBoundary.viewportWidth;
@@ -1455,13 +1414,22 @@ function ResolvedWorkspaceDesktopTabsRow({
     metrics: layoutMetrics,
     compact: isCompact,
   });
+  const activeTabKey = useMemo(() => {
+    const activeTab = displayedTabs.find((item) => item.isActive);
+    return activeTab ? tabKeyExtractor(activeTab) : null;
+  }, [displayedTabs]);
+  const tabsScrollRef = useWorkspaceTabsScroll(
+    layout.requiresHorizontalScrollFallback,
+    activeTabKey,
+  );
+
   // A scroll view keeps its offset when its content shrinks under the viewport, so a row that
   // stops scrolling would leave the tabs it had panned past out of view with no way back.
   useEffect(() => {
     if (!layout.requiresHorizontalScrollFallback) {
-      tabScrollRef.current?.scrollTo({ x: 0, animated: false });
+      tabsScrollRef.current?.scrollTo({ x: 0, animated: false });
     }
-  }, [layout.requiresHorizontalScrollFallback]);
+  }, [layout.requiresHorizontalScrollFallback, tabsScrollRef]);
 
   const scrollTabIntoView = useCallback(
     (index: number) => {
@@ -1475,38 +1443,16 @@ function ResolvedWorkspaceDesktopTabsRow({
       if (nextOffset === null) {
         return;
       }
-      tabScrollRef.current?.scrollTo({ x: nextOffset, animated: true });
+      tabsScrollRef.current?.scrollTo({ x: nextOffset, animated: true });
     },
     [
       layout.items,
       layout.requiresHorizontalScrollFallback,
       tabScrollOffset,
       tabScrollViewportWidth,
+      tabsScrollRef,
     ],
   );
-
-  const activeTabIndex = displayedTabs.findIndex((tab) => tab.isActive);
-  const activeTabKey = workspaceTabKeyAt(displayedTabs, activeTabIndex);
-  useLayoutEffect(() => {
-    scrollTabIntoView(activeTabIndex);
-  }, [activeTabIndex, activeTabKey, scrollTabIntoView]);
-
-  useEffect(() => {
-    if (!isWeb || !layout.requiresHorizontalScrollFallback) {
-      return;
-    }
-    const scrollElement = getHorizontalScrollElement(tabScrollRef.current);
-    if (!scrollElement) {
-      return;
-    }
-    const handleWheel = (event: WheelEvent) => {
-      applyTabStripWheel(event, scrollElement);
-    };
-    scrollElement.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      scrollElement.removeEventListener("wheel", handleWheel);
-    };
-  }, [layout.requiresHorizontalScrollFallback, displayedTabs.length]);
 
   const handleOverflowSelectTab = useCallback(
     (tab: ResolvedWorkspaceDesktopTabRowItem, index: number) => {
@@ -1534,13 +1480,7 @@ function ResolvedWorkspaceDesktopTabsRow({
 
   const createNewTab = useCallback(() => onCreateNewTab({ paneId }), [onCreateNewTab, paneId]);
 
-  useWorkspaceNewTabKeyboardAction({
-    ownsKeyboardShortcuts,
-    normalizedServerId,
-    normalizedWorkspaceId,
-    paneId,
-    createNewTab,
-  });
+  useWorkspaceNewTabKeyboardAction({ ownsKeyboardShortcuts, createNewTab });
 
   const rail: WorkspaceTabRailSurface = host === "explorer" ? "sidebar" : "surface";
   const onSidebar = rail === "sidebar";
@@ -1660,7 +1600,7 @@ function ResolvedWorkspaceDesktopTabsRow({
       />
       <View style={styles.tabsScrollContainer}>
         <Animated.ScrollView
-          ref={tabScrollRef}
+          ref={tabsScrollRef}
           horizontal
           scrollEnabled={layout.requiresHorizontalScrollFallback}
           testID="workspace-tabs-scroll"
@@ -1888,10 +1828,13 @@ const styles = StyleSheet.create((theme) => ({
     minWidth: 0,
     flex: 1,
     alignSelf: "stretch",
+    flexDirection: "row",
+    alignItems: "stretch",
     overflow: "hidden",
   },
   tabsScrollFitContent: {
-    flex: 1,
+    flexGrow: 0,
+    flexShrink: 1,
   },
   tabsScrollOverflow: {
     flex: 1,

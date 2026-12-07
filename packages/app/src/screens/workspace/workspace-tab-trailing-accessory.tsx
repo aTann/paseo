@@ -2,17 +2,15 @@ import { Fragment, useMemo, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import { Text } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import {
-  ArrowLeftToLine,
-  ArrowRightToLine,
-  Copy,
-  CopyX,
-  Ellipsis,
-  FolderOpen,
-  Pencil,
-  RotateCw,
-  X,
-} from "lucide-react-native";
+import ArrowLeftToLine from "lucide-react-native/icons/arrow-left-to-line";
+import ArrowRightToLine from "lucide-react-native/icons/arrow-right-to-line";
+import Copy from "lucide-react-native/icons/copy";
+import CopyX from "lucide-react-native/icons/copy-x";
+import Ellipsis from "lucide-react-native/icons/ellipsis";
+import FolderOpen from "lucide-react-native/icons/folder-open";
+import Pencil from "lucide-react-native/icons/pencil";
+import RotateCw from "lucide-react-native/icons/rotate-cw";
+import X from "lucide-react-native/icons/x";
 import {
   DropdownMenu,
   DropdownMenuContent,

@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { JSDOM } from "jsdom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { PaneFocusProvider, PaneProvider, type PaneContextValue } from "@/panels/pane-context";
 import { dismissPreviewOnEscape, useDismissMediaPreviewOnEscape } from "./dismiss-preview";
 import type { KeyboardInputEvent } from "@/keyboard";
@@ -71,11 +72,13 @@ function Harness({
   onDismiss: () => void;
 }) {
   return (
-    <PaneProvider value={pane}>
-      <PaneFocusProvider value={interactive ? focusedPane : backgroundPane}>
-        <PreviewProbe active={active} onDismiss={onDismiss} />
-      </PaneFocusProvider>
-    </PaneProvider>
+    <CoreRegistriesProvider>
+      <PaneProvider value={pane}>
+        <PaneFocusProvider value={interactive ? focusedPane : backgroundPane}>
+          <PreviewProbe active={active} onDismiss={onDismiss} />
+        </PaneFocusProvider>
+      </PaneProvider>
+    </CoreRegistriesProvider>
   );
 }
 

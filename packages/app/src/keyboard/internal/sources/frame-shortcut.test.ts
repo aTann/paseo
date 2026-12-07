@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveKeyboardShortcut } from "../../keyboard-shortcuts";
+import { createRecordingCoreRegistries } from "@/core-actions/testing";
 import { frameShortcutKeyboardEvent } from "./frame-shortcut";
 
 const ctrlW = {
@@ -15,29 +15,25 @@ const ctrlW = {
 function resolve(value: unknown, isMac: boolean) {
   const event = frameShortcutKeyboardEvent(value);
   if (!event) return null;
-  return (
-    resolveKeyboardShortcut({
-      event,
-      context: {
-        commandCenterOpen: false,
-        focusScope: "other",
-        isMac,
-        usesDesktopBindings: true,
-      },
-      chordState: { candidateIndices: [], step: 0, timeoutId: null },
-      onChordReset: () => undefined,
-    }).match?.action ?? null
-  );
+  const core = createRecordingCoreRegistries();
+  core.keybindings.dispatchKeyDown(event, {
+    commandCenterOpen: false,
+    focusScope: "other",
+    isMac,
+    usesDesktopBindings: true,
+  });
+  core.keybindings.dispose();
+  return core.ran[0]?.actionId ?? null;
 }
 
 describe("frameShortcutKeyboardEvent", () => {
   it("closes the current tab when a child frame forwards Ctrl+W", () => {
-    expect(resolve(ctrlW, false)).toBe("workspace.tab.close.current");
+    expect(resolve(ctrlW, false)).toBe("paseo/workspace.tab.close-current");
   });
 
   it("closes the current tab when a child frame forwards Cmd+W on macOS", () => {
     expect(resolve({ ...ctrlW, control: false, meta: true }, true)).toBe(
-      "workspace.tab.close.current",
+      "paseo/workspace.tab.close-current",
     );
   });
 
