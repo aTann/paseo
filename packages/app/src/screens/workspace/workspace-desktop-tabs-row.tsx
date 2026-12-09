@@ -102,7 +102,7 @@ import {
 import { useSessionStore } from "@/stores/session-store";
 import { useFileTabFileManagerReveal } from "@/workspace/open-in-file-manager/use-file-tab-file-manager-reveal";
 import type { FileTabFileManagerReveal } from "@/workspace/open-in-file-manager/launch";
-import { usePostRestoreRevealHold } from "@/screens/workspace/post-restore-reveal-holds";
+import { usePostUnarchiveRevealHold } from "@/screens/workspace/post-unarchive-reveal-holds";
 
 const DROPDOWN_WIDTH = 220;
 const DEFAULT_INLINE_ADD_BUTTON_RESERVED_WIDTH = 36;
@@ -1158,7 +1158,7 @@ export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
       }),
     [presentations, props.tabs],
   );
-  usePostRestoreRevealHold(resolvedTabs.length < props.tabs.length);
+  usePostUnarchiveRevealHold(resolvedTabs.length < props.tabs.length);
 
   return (
     <>
@@ -1374,7 +1374,7 @@ function ResolvedWorkspaceDesktopTabsRow({
   useLayoutEffect(() => {
     publishMeasuredTrack();
   }, [publishMeasuredTrack]);
-  usePostRestoreRevealHold(tabs.length > 0 && trackSnapshot?.signature !== tabLabelSignature);
+  usePostUnarchiveRevealHold(tabs.length > 0 && trackSnapshot?.signature !== tabLabelSignature);
 
   const handleTabLabelLayout = useCallback(
     (key: string, label: string, event: LayoutChangeEvent) => {
