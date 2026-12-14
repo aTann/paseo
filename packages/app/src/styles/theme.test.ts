@@ -3,6 +3,7 @@ import {
   darkClaudeTheme,
   darkGhosttyTheme,
   darkMidnightTheme,
+  darkNikusTheme,
   darkPureBlackTheme,
   darkTheme,
   darkZincTheme,
@@ -38,6 +39,7 @@ describe("Theme catalog", () => {
       "midnight",
       "claude",
       "ghostty",
+      "nikus",
       "pureBlack",
     ]);
     expect(getNextThemePreference("dark")).toBe("auto");
@@ -74,6 +76,19 @@ describe("Pure black theme", () => {
   });
 });
 
+describe("Nikus theme", () => {
+  it("uses warm charcoal surfaces, warm cream text, and muted gold accent with dark foreground", () => {
+    expect(darkNikusTheme.colors.surface0).toBe("#222222");
+    expect(darkNikusTheme.colors.surface1).toBe("#262626");
+    expect(darkNikusTheme.colors.surfaceSidebar).toBe("#222222");
+    expect(darkNikusTheme.colors.foreground).toBe("#dad7cb");
+    expect(darkNikusTheme.colors.foregroundMuted).toBe("#9b968c");
+    expect(darkNikusTheme.colors.border).toMatch(/^rgba\(/);
+    expect(darkNikusTheme.colors.accent).toBe("#e1cd81");
+    expect(darkNikusTheme.colors.accentForeground).toBe("#1e1d1b");
+  });
+});
+
 // Hover and selected are derived from the sidebar color. The values the default themes had when
 // they were picked by eye are the reference: derivation lands within a few RGB units of them.
 describe("Sidebar interaction surfaces", () => {
@@ -93,6 +108,7 @@ describe("Sidebar interaction surfaces", () => {
     darkMidnightTheme,
     darkClaudeTheme,
     darkGhosttyTheme,
+    darkNikusTheme,
     darkPureBlackTheme,
   ])("keeps hover and selected distinct from the sidebar", (theme) => {
     expect(theme.colors.surfaceSidebarHover).not.toBe(theme.colors.surfaceSidebar);
