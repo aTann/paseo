@@ -1,4 +1,5 @@
 import { en, type TranslationResources } from "./en";
+import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
 export const ar: TranslationResources = {
@@ -1416,6 +1417,10 @@ export const ar: TranslationResources = {
     pinned: {
       title: "المثبتة",
     },
+    noProject: {
+      title: "بلا مشروع",
+      createWorkspace: "إنشاء مساحة عمل جديدة بلا مشروع",
+    },
     plugins: {
       title: "الإضافات",
     },
@@ -1590,6 +1595,7 @@ export const ar: TranslationResources = {
       branch: "الفرع",
       baseNotApplicable: "غير قابل للتطبيق",
       host: "المضيف",
+      noProject: "بلا مشروع",
     },
     titlePlaceholder: "العنوان (اختياري)",
     errors: {
@@ -1601,6 +1607,7 @@ export const ar: TranslationResources = {
         "الفرع {{branch}} مفعّل في مجلد المشروع. اختر مجلد المشروع للعمل عليه، أو أنشئ فرعًا جديدًا منه.",
       branchInWorktree:
         "الفرع {{branch}} مفعّل في {{path}}. اختر شجرة العمل هذه من شجرة عمل موجودة، أو أنشئ فرعًا جديدًا منه.",
+      noProjectUnsupported: "حدّث المضيف لبدء مساحة عمل بلا مشروع.",
     },
     tooltips: {
       project: "Choose the project",
@@ -3132,9 +3139,17 @@ export const ar: TranslationResources = {
       versionDiffers: "الإصدار يختلف عن هذا الجهاز",
       releaseChannel: {
         label: "الافراج عن القناة",
-        description: "قم بالتبديل إلى Beta للحصول على التحديثات عاجلاً والمساعدة في تشكيلها",
+        description: "تتوفر إصدارات Nightly في الأيام التي يتغير فيها main",
+        nightlyDescription: "يُبنى من main في الأيام التي يتغير فيها. قد تتعطل بعض الأشياء.",
+        leavingNightly: "يبقى إصدار Nightly هذا مثبتًا حتى يلحق به Stable",
         stable: "Stable",
-        beta: "Beta",
+        nightly: "Nightly",
+        reportIssue: "الإبلاغ عن مشكلة",
+        viewChanges: "عرض التغييرات",
+        confirmTitle: "التبديل إلى Nightly؟",
+        confirmMessage:
+          "يُبنى إصدار Nightly جديد من main في الأيام التي يتغير فيها. قد تتعطل بعض الأشياء. اختر Stable إذا كنت تعتمد على Paseo في عملك اليومي.",
+        confirmLabel: "استخدام Nightly",
       },
       autoUpdate: {
         label: "التحديثات التلقائية",
@@ -3935,4 +3950,5 @@ export const ar: TranslationResources = {
       cancel: "إلغاء",
     },
   },
+  mcpServer: mcpServer.ar,
 };
