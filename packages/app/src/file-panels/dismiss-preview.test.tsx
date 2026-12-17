@@ -5,6 +5,7 @@ import { JSDOM } from "jsdom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { PaneFocusProvider, PaneProvider, type PaneContextValue } from "@/panels/pane-context";
+import { workspaceRef } from "@/workspace/ref";
 import { dismissPreviewOnEscape, useDismissMediaPreviewOnEscape } from "./dismiss-preview";
 import type { KeyboardInputEvent } from "@/keyboard";
 
@@ -34,8 +35,7 @@ describe("dismissPreviewOnEscape", () => {
 });
 
 const pane: PaneContextValue = {
-  serverId: "host",
-  workspaceId: "workspace",
+  workspace: workspaceRef("host", "workspace"),
   host: "main",
   tabId: "tab",
   target: { kind: "files" },
